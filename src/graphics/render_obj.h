@@ -22,6 +22,12 @@ typedef struct {
 } point_light_list_t;
 
 typedef struct {
+    size_t n;
+    directional_light_info_t* lights;
+    uint32_t allocated;
+} directional_light_list_t;
+
+typedef struct {
     uint32_t opaque_fbo;
     uint32_t opaque_color_texture;
     uint32_t opaque_depth_rbo;
@@ -35,6 +41,7 @@ typedef struct {
     render_queue_t opaque_no_z;
     render_queue_t transparent;
     point_light_list_t point_lights;
+    directional_light_list_t directional_lights;
 } object_renderer_context;
 
 object_renderer_context create_object_renderer_context(uint32_t width, uint32_t height);

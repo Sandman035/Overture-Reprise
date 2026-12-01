@@ -16,4 +16,17 @@ typedef struct {
     float intensity;
 } point_light_info_t;
 
+typedef struct {
+    vec3_t colour;
+    float intensity;
+    uint64_t window_id;
+} directional_light_t;
+
+typedef struct {
+    vec3_t direction;
+    float _pad0;
+    vec3_t colour;
+    float intensity;
+} directional_light_info_t;
+
 #endif

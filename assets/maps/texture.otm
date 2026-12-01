@@ -4,10 +4,10 @@ comp: window_t
 ent:
 comp: render_object_t
 str: mesh "assets/models/backpack.obj"
-str: vertex_shader "assets/shaders/texture.vs"
-str: fragment_shader "assets/shaders/test.fs"
+str: vertex_shader "assets/shaders/default/vertex.glsl"
+str: fragment_shader "assets/shaders/default/fragment.glsl"
 comp: z_pre_pass_t
-str: vertex_shader "assets/shaders/texture.vs"
+str: vertex_shader "assets/shaders/default/vertex.glsl"
 comp: transform_t
 f32: pos [0 0 0]
 f32: rot [0 0 0]
@@ -17,18 +17,18 @@ str: names ["diffuse" "ao" "specular"]
 str: textures ["assets/textures/diffuse.jpg" "assets/textures/ao.jpg" "assets/textures/specular.jpg"]
 
 ent:
-comp: point_light_t
+comp: directional_light_t
 f32: colour [1 1 1]
 f32: intensity 1.0
 comp: transform_t
-f32: pos [2 2 2]
-f32: rot [0 0 0]
+f32: pos [0 0 0]
+f32: rot [0 1.57079632679 -0.7853981634]
 f32: scale [1 1 1]
 
 ent:
 comp: point_light_t
-f32: colour [0.5 0 0]
-f32: intensity 1.0
+f32: colour [1 0 0]
+f32: intensity 40.0
 comp: transform_t
 f32: pos [0 10 0]
 f32: rot [0 0 0]
@@ -36,8 +36,8 @@ f32: scale [1 1 1]
 
 ent:
 comp: point_light_t
-f32: colour [0 0 0.25]
-f32: intensity 1.0
+f32: colour [0 0 1]
+f32: intensity 20.0
 comp: transform_t
 f32: pos [5 10 1]
 f32: rot [0 0 0]

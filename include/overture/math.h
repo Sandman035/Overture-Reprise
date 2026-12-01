@@ -308,12 +308,13 @@ static inline mat4_t mat4_translation(vec3_t v) {
 /// 4x4 rotation matrix.
 ///
 /// Rotations are along the X, Y, Z axes
+/// R = Ry(yaw) * Rx(pitch) * Rz(roll)
 static inline mat4_t mat4_rotation(vec3_t v) {
     return (mat4_t) {
-        cosf(v.roll) * cosf(v.yaw), cosf(v.roll) * sinf(v.yaw) * sinf(v.pitch) - sinf(v.roll) * cosf(v.pitch), cosf(v.roll) * sinf(v.yaw) * cosf(v.pitch) + sinf(v.roll) * sinf(v.pitch), 0,
-        sinf(v.roll) * cosf(v.yaw), sinf(v.roll) * sinf(v.yaw) * sinf(v.pitch) + cosf(v.roll) * cosf(v.pitch), sinf(v.roll) * sinf(v.yaw) * cosf(v.pitch) - cosf(v.roll) * sinf(v.pitch), 0,
-        -sinf(v.yaw),               cosf(v.yaw) * sinf(v.pitch),                                                cosf(v.yaw) * cosf(v.pitch),                                               0,
-        0,                          0,                                                                          0,                                                                          1
+        cosf(v.yaw) * cosf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * sinf(v.roll),   -cosf(v.yaw) * sinf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * cosf(v.roll),   sinf(v.yaw) * cosf(v.pitch),    0,
+        cosf(v.pitch) * sinf(v.roll),                                              cosf(v.pitch) * cosf(v.roll),                                               -sinf(v.pitch),                 0,
+        -sinf(v.yaw) * cosf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * sinf(v.roll),  sinf(v.yaw) * sinf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * cosf(v.roll),    cosf(v.yaw) * cosf(v.pitch),    0,
+        0,                                                                         0,                                                                          0,                              1
     };
 }
 
