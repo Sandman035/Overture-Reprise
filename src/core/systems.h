@@ -6,6 +6,10 @@ typedef void(*system_ptr_t)(void);
 typedef enum {
     STARTUP,
     SETUP,
+    INPUT,
+    PRE_FIXED,
+    FIXED,
+    POST_FIXED,
     PRE_UPDATE,
     UPDATE,
     POST_UPDATE,

@@ -17,6 +17,10 @@ static system_node_t* schedule_heads[NUM_OF_SCHEDULES];
 const char* schedules[] = {
     "STARTUP",
     "SETUP",
+    "INPUT",
+    "PRE_FIXED",
+    "FIXED",
+    "POST_FIXED",
     "PRE_UPDATE",
     "UPDATE",
     "POST_UPDATE",

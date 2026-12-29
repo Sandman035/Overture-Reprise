@@ -69,7 +69,7 @@ void update_key_states() {
     }
 }
 
-REGISTER_SYSTEM_FRONT(update_key_states, PRE_UPDATE);
+REGISTER_SYSTEM_FRONT(update_key_states, INPUT);
 
 void key_callback(GLFWwindow* window, int32_t key, int32_t scancode, int32_t action, int32_t mods) {
     switch (action) {

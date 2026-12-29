@@ -2,6 +2,7 @@
 #include "core/systems.h"
 #include "graphics/opengl.h"
 #include "platform/window.h"
+#include "world/time.h"
 
 //temp
 int should_exit = 0;
@@ -13,7 +14,15 @@ int main() {
 
     run_systems_sequential(SETUP);
     
+    init_time();
+
     while (!should_exit) {
+        update_time();
+
+        run_systems_sequential(INPUT);
+
+        run_fixed_update();
+
         // TODO: wait until proper parrallelization implementation
         //run_systems_parrallel(PRE_UPDATE);
         //run_systems_parrallel(UPDATE);
