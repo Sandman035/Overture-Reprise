@@ -10,7 +10,7 @@ comp: z_pre_pass_t
 str: vertex_shader "assets/shaders/default/vertex.glsl"
 comp: transform_t
 f32: pos [0 0 0]
-f32: rot [0 0 0]
+f32: rot [0 0 0 1]
 f32: scale [1 1 1]
 comp: textures_t
 str: names ["diffuse" "ao" "specular"]
@@ -22,7 +22,7 @@ f32: colour [1 1 1]
 f32: intensity 1.0
 comp: transform_t
 f32: pos [0 0 0]
-f32: rot [0 1.57079632679 -0.7853981634]
+f32: rot [-0.2699452 0.6535514 -0.2699453 0.6535516]
 f32: scale [1 1 1]
 
 ent:
@@ -31,7 +31,7 @@ f32: colour [1 0 0]
 f32: intensity 40.0
 comp: transform_t
 f32: pos [0 10 0]
-f32: rot [0 0 0]
+f32: rot [0 0 0 1]
 f32: scale [1 1 1]
 
 ent:
@@ -40,7 +40,7 @@ f32: colour [0 0 1]
 f32: intensity 20.0
 comp: transform_t
 f32: pos [5 10 1]
-f32: rot [0 0 0]
+f32: rot [0 0 0 1]
 f32: scale [1 1 1]
 
 ent:
@@ -51,5 +51,5 @@ f32: near 0.01
 f32: far 1000
 comp: transform_t
 f32: pos [0 0 10]
-f32: rot [0 0 0]
+f32: rot [0 0 0 1]
 f32: scale [1 1 1]

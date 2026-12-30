@@ -5,6 +5,8 @@
 
 double previous_time;
 double accumulator;
+double delta_time;
+double interp_alpha;
 
 void init_time() {
     previous_time = glfwGetTime();
@@ -15,6 +17,8 @@ void update_time() {
     double current_time = glfwGetTime();
     delta_time = current_time - previous_time;
     previous_time = current_time;
+
+    TRACE("DELTA T: %f", delta_time);
 
     // TODO: clamp frametime to reduce stuttering from big frame drops
     

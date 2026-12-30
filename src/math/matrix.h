@@ -22,14 +22,12 @@ static inline mat4_t mat4_translation(vec3_t v) {
     };
 }
 
-// (https://en.wikipedia.org/wiki/Rotation_matrix#General_3D_rotations)
-// R = Ry(yaw) * Rx(pitch) * Rz(roll)
-static inline mat4_t mat4_rotation(vec3_t v) {
+static inline mat4_t mat4_rotation(quat_t q) {
     return (mat4_t) {
-        cosf(v.yaw) * cosf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * sinf(v.roll),   -cosf(v.yaw) * sinf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * cosf(v.roll),   sinf(v.yaw) * cosf(v.pitch),    0,
-        cosf(v.pitch) * sinf(v.roll),                                              cosf(v.pitch) * cosf(v.roll),                                               -sinf(v.pitch),                 0,
-        -sinf(v.yaw) * cosf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * sinf(v.roll),  sinf(v.yaw) * sinf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * cosf(v.roll),    cosf(v.yaw) * cosf(v.pitch),    0,
-        0,                                                                         0,                                                                          0,                              1
+        1 - 2 * (q.y * q.y + q.z * q.z), 2 * (q.x * q.y - q.z * q.w),     2 * (q.x * q.z + q.y * q.w),     0,
+        2 * (q.x * q.y + q.z * q.w),     1 - 2 * (q.x * q.x + q.z * q.z), 2 * (q.y * q.z - q.x * q.w),     0,
+        2 * (q.x * q.z - q.y * q.w),     2 * (q.y * q.z + q.x * q.w),     1 - 2 * (q.x * q.x + q.y * q.y), 0,
+        0,                               0,                               0,                               1
     };
 }
 
@@ -71,8 +69,8 @@ static inline mat4_t translate_mat4(mat4_t m, vec3_t v) {
     return mult_mat4(mat4_translation(v), m);
 }
 
-static inline mat4_t rotate_mat4(mat4_t m, vec3_t v) {
-    return mult_mat4(mat4_rotation(v), m);
+static inline mat4_t rotate_mat4(mat4_t m, quat_t q) {
+    return mult_mat4(mat4_rotation(q), m);
 }
 
 static inline mat4_t scale_mat4(mat4_t m, vec3_t v) {

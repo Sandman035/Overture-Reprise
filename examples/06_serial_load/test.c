@@ -52,7 +52,7 @@ void test() {
 
     free(list);
 
-    //should_exit = 1;
+    should_exit = 1;
 }
 
 REGISTER_SYSTEM(test, SETUP);

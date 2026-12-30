@@ -53,6 +53,19 @@ static inline vec2_t vec2_normalize(vec2_t v){
     return result;
 };
 
+static inline uint32_t vec2_comp(vec2_t a, vec2_t b) {
+    return a.x == b.x && a.y == b.y;
+}
+
+static inline vec2_t vec2_lerp(vec2_t v0, vec2_t v1, float t) {
+    vec2_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+
+    return result;
+}
+
 /************
  * Vector 3 *
  ************/
@@ -122,6 +135,20 @@ static inline vec3_t vec3_cross(vec3_t a, vec3_t b) {
     return result;
 }
 
+static inline uint32_t vec3_comp(vec3_t a, vec3_t b) {
+    return a.x == b.x && a.y == b.y && a.z == b.z;
+}
+
+static inline vec3_t vec3_lerp(vec3_t v0, vec3_t v1, float t) {
+    vec3_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+    result.z = v0.z * (1 - t) + v1.z * t;
+
+    return result;
+}
+
 /************
  * Vector 4 *
  ************/
@@ -182,6 +209,21 @@ static inline vec4_t vec4_normalize(vec4_t v) {
         result.z = v.z / length;
         result.w = v.w / length;
     }
+
+    return result;
+}
+
+static inline uint32_t vec4_comp(vec4_t a, vec4_t b) {
+    return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
+}
+
+static inline vec4_t vec4_lerp(vec4_t v0, vec4_t v1, float t) {
+    vec4_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+    result.z = v0.z * (1 - t) + v1.z * t;
+    result.w = v0.w * (1 - t) + v1.w * t;
 
     return result;
 }

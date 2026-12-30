@@ -5,7 +5,7 @@
 
 typedef struct transform_t {
     vec3_t pos;
-    vec3_t rot;
+    quat_t rot;
     vec3_t scale;
 } transform_t;
 

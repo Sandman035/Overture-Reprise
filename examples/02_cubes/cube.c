@@ -1,5 +1,3 @@
-#include "overture/core.h"
-#include "overture/graphics.h"
 #include <overture/overture.h>
 
 #include <GLFW/glfw3.h>
@@ -100,7 +98,7 @@ void setup_cube() {
                 transform_t cube_tranform;
                 cube_tranform.scale = vec3(1, 1, 1);
                 cube_tranform.pos = vec3(x * 5, y * 5, z * 5);
-                cube_tranform.rot = vec3(0, 0, 0);
+                cube_tranform.rot = quat_from_axis_angle(vec3(0, 0, 0), 0);
 
                 ADD_COMPONENT_EMPTY(cube_t, cube_ent);
                 ADD_COMPONENT(render_object_t, cube_ent, &cube);
@@ -121,7 +119,7 @@ void setup_cube() {
     transform_t camera_transform;
     camera_transform.scale = vec3(1, 1, 1);
     camera_transform.pos = vec3(0, 0, 30);
-    camera_transform.rot = vec3(0, 0, 0);
+    camera_transform.rot = quat_from_axis_angle(vec3(0, 0, 0), 0);
 
     ADD_COMPONENT(camera_t, camera_ent, &camera);
     ADD_COMPONENT(transform_t, camera_ent, &camera_transform);
@@ -135,7 +133,7 @@ void update_cube() {
     for (uint64_t i = 0; list[i] != ENTITY_INVALID; i++) {
         transform_t* transform = get_comp(list[i], GET_ID(transform_t));
 
-        transform->rot = vec3(glfwGetTime(), glfwGetTime(), glfwGetTime());
+        transform->rot = quat_mul(transform->rot, quat_from_axis_angle(vec3(1, 1, 1), delta_time));
     }
 
     free(list);
@@ -149,9 +147,10 @@ void update_camera() {
     for (uint64_t i = 0; list[i] != ENTITY_INVALID; i++) {
         transform_t* transform = get_comp(list[i], GET_ID(transform_t));
 
-        transform->pos = vec3(30 * sinf(glfwGetTime()), 0, 30 * cosf(glfwGetTime()));
+        float angle = (float)glfwGetTime();
 
-        transform->rot = vec3(0, glfwGetTime(), 0);
+        transform->pos = vec3(30 * sinf(angle), 0, 30 * cosf(angle));
+        transform->rot = quat_from_axis_angle(vec3(0, 1, 0), angle);
     }
 
     free(list);

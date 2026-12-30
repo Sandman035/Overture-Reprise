@@ -5,15 +5,15 @@
 #include <stdint.h>
 
 // Frame time
-static double delta_time;
+extern double delta_time;
 
 // Alpha used to interpolate between fixed updates
-static double interp_alpha;
+extern double interp_alpha;
 
 /// World transform component.
 typedef struct transform_t {
     vec3_t pos;
-    vec3_t rot;
+    quat_t rot;
     vec3_t scale;
 } transform_t;
 

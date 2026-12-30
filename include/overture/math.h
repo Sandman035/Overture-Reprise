@@ -68,6 +68,24 @@ typedef union vec4_t {
     };
 } vec4_t;
 
+/// Quaternion.
+typedef union quat_t {
+    float raw[4];
+
+    struct {
+        float x;
+        float y;
+        float z;
+        float w;
+    };
+
+    struct {
+        vec3_t v;
+        float s;
+    };
+} quat_t;
+
+
 /// 4x4 matrix.
 typedef union mat4_t {
     float raw[4][4];
@@ -133,6 +151,21 @@ static inline vec2_t vec2_normalize(vec2_t v){
 
     return result;
 };
+
+// Compare two vectors in R2.
+static inline uint32_t vec2_comp(vec2_t a, vec2_t b) {
+    return a.x == b.x && a.y == b.y;
+}
+
+// Linearly interpolate between two vectors in R2.
+static inline vec2_t vec2_lerp(vec2_t v0, vec2_t v1, float t) {
+    vec2_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+
+    return result;
+}
 
 /************
  * Vector 3 *
@@ -211,6 +244,22 @@ static inline vec3_t vec3_cross(vec3_t a, vec3_t b) {
     return result;
 }
 
+// Compare two vectors in R3.
+static inline uint32_t vec3_comp(vec3_t a, vec3_t b) {
+    return a.x == b.x && a.y == b.y && a.z == b.z;
+}
+
+// Linearly interpolate between two vectors in R3.
+static inline vec3_t vec3_lerp(vec3_t v0, vec3_t v1, float t) {
+    vec3_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+    result.z = v0.z * (1 - t) + v1.z * t;
+
+    return result;
+}
+
 /************
  * Vector 4 *
  ************/
@@ -281,6 +330,60 @@ static inline vec4_t vec4_normalize(vec4_t v) {
     return result;
 }
 
+// Compare two vectors in R4.
+static inline uint32_t vec4_comp(vec4_t a, vec4_t b) {
+    return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
+}
+
+// Linearly interpolate between two vectors in R4.
+static inline vec4_t vec4_lerp(vec4_t v0, vec4_t v1, float t) {
+    vec4_t result;
+
+    result.x = v0.x * (1 - t) + v1.x * t;
+    result.y = v0.y * (1 - t) + v1.y * t;
+    result.z = v0.z * (1 - t) + v1.z * t;
+    result.w = v0.w * (1 - t) + v1.w * t;
+
+    return result;
+}
+
+/********
+ * Quat *
+ ********/
+
+/// Initialize a quaternion from an axis of rotation and an angle.
+static inline quat_t quat_from_axis_angle(vec3_t v, float angle) {
+    vec3_t norm = vec3_normalize(v);
+    float s = sinf(angle * 0.5);
+
+    return (quat_t) {
+        norm.x * s,
+        norm.y * s,
+        norm.z * s,
+        cosf(angle * 0.5)
+    };
+}
+
+/// Multiply two quaternions.
+static inline quat_t quat_mul(quat_t a, quat_t b) {
+    return (quat_t) {
+        a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+        a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+        a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+        a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z
+    };
+}
+
+/// Return the inverse of a quaternion.
+static inline quat_t quat_inverse(quat_t q) {
+    return (quat_t){ -q.x, -q.y, -q.z, q.w };
+}
+
+/// Compare two quaternions.
+static inline uint32_t quat_comp(quat_t a, quat_t b) {
+    return a.x == b.x && a.y == b.y && a.z == b.z && a.w == b.w;
+}
+
 /*********
  * Mat 4 *
  *********/
@@ -306,15 +409,12 @@ static inline mat4_t mat4_translation(vec3_t v) {
 }
 
 /// 4x4 rotation matrix.
-///
-/// Rotations are along the X, Y, Z axes
-/// R = Ry(yaw) * Rx(pitch) * Rz(roll)
-static inline mat4_t mat4_rotation(vec3_t v) {
+static inline mat4_t mat4_rotation(quat_t q) {
     return (mat4_t) {
-        cosf(v.yaw) * cosf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * sinf(v.roll),   -cosf(v.yaw) * sinf(v.roll) + sinf(v.yaw) * sinf(v.pitch) * cosf(v.roll),   sinf(v.yaw) * cosf(v.pitch),    0,
-        cosf(v.pitch) * sinf(v.roll),                                              cosf(v.pitch) * cosf(v.roll),                                               -sinf(v.pitch),                 0,
-        -sinf(v.yaw) * cosf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * sinf(v.roll),  sinf(v.yaw) * sinf(v.roll) + cosf(v.yaw) * sinf(v.pitch) * cosf(v.roll),    cosf(v.yaw) * cosf(v.pitch),    0,
-        0,                                                                         0,                                                                          0,                              1
+        1 - 2 * (q.y * q.y + q.z * q.z), 2 * (q.x * q.y - q.z * q.w),     2 * (q.x * q.z + q.y * q.w),     0,
+        2 * (q.x * q.y + q.z * q.w),     1 - 2 * (q.x * q.x + q.z * q.z), 2 * (q.y * q.z - q.x * q.w),     0,
+        2 * (q.x * q.z - q.y * q.w),     2 * (q.y * q.z + q.x * q.w),     1 - 2 * (q.x * q.x + q.y * q.y), 0,
+        0,                               0,                               0,                               1
     };
 }
 
@@ -359,8 +459,8 @@ static inline mat4_t translate_mat4(mat4_t m, vec3_t v) {
 }
 
 /// Rotate a 4x4 matrix by a vector in R3.
-static inline mat4_t rotate_mat4(mat4_t m, vec3_t v) {
-    return mult_mat4(mat4_rotation(v), m);
+static inline mat4_t rotate_mat4(mat4_t m, quat_t q) {
+    return mult_mat4(mat4_rotation(q), m);
 }
 
 /// Scale a 4x4 matrix by a vector in R3.

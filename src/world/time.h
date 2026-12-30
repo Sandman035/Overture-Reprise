@@ -3,8 +3,8 @@
 
 #define FIXED_UPDATE_FREQUENCY 60
 
-static double delta_time;
-static double interp_alpha;
+extern double delta_time;
+extern double interp_alpha;
 
 void init_time();
 void update_time();

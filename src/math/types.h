@@ -63,6 +63,22 @@ typedef union vec4_t {
     };
 } vec4_t;
 
+typedef union quat_t {
+    float raw[4];
+
+    struct {
+        float x;
+        float y;
+        float z;
+        float w;
+    };
+
+    struct {
+        vec3_t v;
+        float s;
+    };
+} quat_t;
+
 typedef union mat4_t {
     float raw[4][4];
 

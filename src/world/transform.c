@@ -3,6 +3,7 @@
 #include "core/systems.h"
 #include "graphics/render_obj.h"
 #include "math/matrix.h"
+#include "math/quaternion.h"
 #include "math/types.h"
 #include "math/vector.h"
 #include "platform/window.h"
@@ -18,14 +19,14 @@ void* deserialize_transform_t(serial_component_t comp) {
 
     transform->scale = vec3(0, 0, 0);
     transform->pos = vec3(0, 0, 0);
-    transform->rot = vec3(0, 0, 0);
+    transform->rot = quat_from_axis_angle(vec3(0, 0, 0), 0);
 
     for (size_t i = 0; i < comp.data_count; i++) {
         if (strcmp(comp.data[i].name, "pos") == 0) {
             memcpy(transform->pos.raw, comp.data[i].data, sizeof(float[3]));
         }
         if (strcmp(comp.data[i].name, "rot") == 0) {
-            memcpy(transform->rot.raw, comp.data[i].data, sizeof(float[3]));
+            memcpy(transform->rot.raw, comp.data[i].data, sizeof(float[4]));
         }
         if (strcmp(comp.data[i].name, "scale") == 0) {
             memcpy(transform->scale.raw, comp.data[i].data, sizeof(float[3]));
@@ -64,7 +65,7 @@ void update_camera_transform() {
         mat4_t view = mat4_identity();
         //view = scale_mat4(view, vec3_scale(transform->scale, -1.0)); // this isn't scaled but inverted
         view = translate_mat4(view, vec3_scale(transform->pos, -1.0));
-        view = rotate_mat4(view, vec3_scale(transform->rot, -1.0));
+        view = rotate_mat4(view, quat_inverse(transform->rot));
         get_window(camera->window_id)->context.view = view;
         get_window(camera->window_id)->context.view_pos = transform->pos;
     }

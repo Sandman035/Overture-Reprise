@@ -30,9 +30,10 @@ void update_camera() {
     for (uint64_t i = 0; list[i] != ENTITY_INVALID; i++) {
         transform_t* transform = get_comp(list[i], GET_ID(transform_t));
 
-        transform->pos = vec3(distance * sinf(glfwGetTime()), 0, distance * cosf(glfwGetTime()));
+        float angle = (float)glfwGetTime();
 
-        transform->rot = vec3(0, glfwGetTime(), 0);
+        transform->pos = vec3(distance * sinf(angle), 0, distance * cosf(angle));
+        transform->rot = quat_from_axis_angle(vec3(0, 1, 0), angle);
     }
 
     free(list);

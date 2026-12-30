@@ -48,7 +48,7 @@ void setup() {
     transform_t transform;
     transform.scale = vec3(1, 1, 1);
     transform.pos = vec3(0, 0, 0);
-    transform.rot = vec3(0, 0, 0);
+    transform.rot = quat_from_axis_angle(vec3(0, 0, 0), 0);
 
     // And here is the problem with components with arrays, well dynamic arrays
     // might need to implement a custom allocator to keep track of mem
@@ -78,7 +78,7 @@ void setup() {
     transform_t camera_transform;
     camera_transform.scale = vec3(1, 1, 1);
     camera_transform.pos = vec3(0, 0, distance);
-    camera_transform.rot = vec3(0, 0, 0);
+    camera_transform.rot = quat_from_axis_angle(vec3(0, 0, 0), 0);
 
     ADD_COMPONENT(camera_t, camera_ent, &camera);
     ADD_COMPONENT(transform_t, camera_ent, &camera_transform);
@@ -102,9 +102,10 @@ void update_camera() {
     for (uint64_t i = 0; list[i] != ENTITY_INVALID; i++) {
         transform_t* transform = get_comp(list[i], GET_ID(transform_t));
 
-        transform->pos = vec3(distance * sinf(glfwGetTime()), 0, distance * cosf(glfwGetTime()));
+        float angle = (float)glfwGetTime();
 
-        transform->rot = vec3(0, glfwGetTime(), 0);
+        transform->pos = vec3(distance * sinf(angle), 0, distance * cosf(angle));
+        transform->rot = quat_from_axis_angle(vec3(0, 1, 0), angle);
     }
 
     free(list);
